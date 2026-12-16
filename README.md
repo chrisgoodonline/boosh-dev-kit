@@ -36,6 +36,8 @@ After every step Claude tells you what's next. The map and threat model open in 
 
 You need Claude Code. The safety layer expects npm 11.10 or newer if your project uses npm.
 
+**Make it yours.** The kit works best whole, because its steps feed each other, but it's open source and built to be changed: swap or drop a stage, add your own skills, or update Matt Pocock's skills to his latest. The flow is wired in one file, `.claude/kit/WORKING.md`. See "Make it yours" in `START-HERE.md` for what to keep when you change it.
+
 ## What it is, and what it isn't
 
 - A way of working that helps you **think** about security while you build with AI.
@@ -47,7 +49,7 @@ You need Claude Code. The safety layer expects npm 11.10 or newer if your projec
 
 - **Matt Pocock's skills**: grilling, grill-me, grill-with-docs, domain-modeling, to-spec, to-tickets, implement, tdd, code-review and codebase-design, plus three of his setup files. Unedited copies from [github.com/mattpocock/skills](https://github.com/mattpocock/skills), used under his MIT licence, which is included in the kit at `.claude/kit/third-party/mattpocock-skills.md`. **This kit isn't made or endorsed by him.** They're pinned copies so the kit's steps fit together and can't change under you without you knowing. If his skills help you, star [mattpocock/skills](https://github.com/mattpocock/skills): he made them, and his repo has the latest versions and the rest of his skills.
 - **PHANTOM-B** is Adam Shostack's (Shostack + Associates, [White Paper #6](https://adam.shostack.org/files/papers/PHANTOM-B_Whitepaper_Shostack.pdf); [why it exists](https://shostack.org/blog/why-phantom-b/)). `secure-me` asks its eight questions in its own words; it isn't made or endorsed by him.
-- **My skills** (Chris Good): kit-setup, map-it, secure-me, kit-security and the security agent, kit-release, kit-share and dependency-check, plus the safety layer (guard hook, deny rules, seven-day package rule). MIT licence, see `LICENSE`.
+- **My skills** (Chris Good): kit-setup, map-it, secure-me, kit-security and the security agent, kit-release, kit-share and dependency-check, plus the safety layer (guard hook, deny rules, seven-day package rule). MIT licence, see `LICENSE`; the kit carries a copy at `.claude/kit/LICENSE`, so it travels with the kit without overwriting your project's own licence.
 
 ## Updates and help
 

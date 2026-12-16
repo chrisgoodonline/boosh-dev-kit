@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-16 (later)
+- `START-HERE.md`: a "Make it yours" section, covering:
+  - where the flow is wired (`WORKING.md`);
+  - how to swap or drop a stage without breaking what the next step needs;
+  - how to update Matt Pocock's skills safely and add your own;
+  - why to think twice before loosening the safety net;
+  - which licence notices to keep.
+- README: a short "Make it yours" note under Install, pointing to it.
+- The kit now carries its own MIT licence at `.claude/kit/LICENSE`, so the notice reaches every project it's copied into. It isn't at the top of the kit folder, where it would overwrite the project's own `LICENSE`.
+
 ## 2026-12-16
 **One kit: the DBC Secure Dev Kit, by the Digital Builders Community.**
 

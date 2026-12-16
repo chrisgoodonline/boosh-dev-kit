@@ -25,7 +25,9 @@ work on this repo.
 2. **Every change gets a `CHANGELOG.md` entry,** under today's date, newest
    first, in plain English: what changed and why it matters to someone using
    the kit.
-3. **Keep the README's honesty section** ("What it is, and what it isn't"):
+3. **Keep the two licence copies the same:** `LICENSE` at the root and
+   `dbc-secure-dev-kit/.claude/kit/LICENSE`.
+4. **Keep the README's honesty section** ("What it is, and what it isn't"):
    the kit helps you think about security while you build; it's no security
    guarantee, audit or certification, and it's provided as-is.
 

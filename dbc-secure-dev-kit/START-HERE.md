@@ -167,3 +167,50 @@ threat model (`secure-me`, with PHANTOM-B for AI parts), the security agent
 `.claude/guard.json` lists folders no command may touch: the real app data, a
 live database, a sibling repo. `kit-setup` fills it in, and you can add to it
 at any time.
+
+## Make it yours
+
+The kit is open source (MIT), so change whatever suits how you work. It's
+built to be changed: the skills each do one job, and **one file wires them
+together**.
+
+**Where the flow lives.** `.claude/kit/WORKING.md` sets the order of the
+steps, the "after this, do that" table, which skill runs when, and what
+counts as a risky job. Change the flow there, not inside the skills. The
+same flow is described for people in this file, `GUIDE.md` and
+`.claude/kit/KIT_VERSION`: update those too, so they don't contradict it.
+
+**Swapping or dropping a stage.** Change its row in both tables in
+`WORKING.md`. Then check that what it hands to the next step still arrives:
+- the threat model's **Review checklist**, tagged by slice, is what puts
+  security checks on each ticket and in each review. Any replacement for
+  `secure-me` needs to produce one, or the build stops checking security;
+- the map's module rules ("Must never", where each piece of data lives) are
+  what the reviews check the code against;
+- the browser view (`render-map.js`) reads `docs/architecture.md` and
+  `docs/threat-model.md`. Keep those names and the `## Main flow` heading,
+  or change the script.
+
+**Updating Matt Pocock's skills.** Replace a skill's whole folder with a
+newer copy from github.com/mattpocock/skills, read its new `SKILL.md` for
+changes to how it works, and record the date in
+`.claude/kit/third-party/mattpocock-skills.md`. The kit never edits his
+files: everything it needs from them is said in `WORKING.md`, so an update
+doesn't undo the kit's changes. If his new version renames a skill or
+changes what it writes, update `WORKING.md` to match.
+
+**Adding your own skill.** Put it in `.claude/skills/<name>/SKILL.md`, then
+give it a row in `WORKING.md` saying when it runs, and in the next-step
+table if it's part of the flow.
+
+**Think twice before loosening the safety net.** The guard hook
+(`.claude/hooks/team-guard.js`), the deny rules in `.claude/settings.json`
+and `.npmrc`'s package rules are what stop a mistake doing real damage. Loosen
+one only on purpose, for a reason you've written down. After changing the
+hook, run `node .claude/hooks/team-guard-test.js`.
+
+**The licence.** The kit is MIT: its licence is in `.claude/kit/LICENSE`
+(kept there so it never overwrites your own project's `LICENSE`). Keep that
+notice in anything you share that includes the kit. Matt Pocock's skills are MIT too: keep his licence in
+`.claude/kit/third-party/` and his credit. PHANTOM-B is Adam Shostack's;
+keep the credit in `secure-me`.
