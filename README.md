@@ -1,35 +1,37 @@
-# Claude Kits: Light and Full
+# DBC Secure Dev Kit
 
-The kits I use when I build apps with Claude Code. I wanted to work more like a proper developer and be more security-aware, so I put together a process: plan properly, think about security **before** the code exists, then build in small, tested, reviewed pieces.
+By the **[Digital Builders Community](https://digitalbuilderscommunity.com)**.
+
+The kit I use when I build apps with Claude Code. I wanted to work more like a proper developer and be more security-aware, so I put together a process: plan properly, think about security **before** the code exists, then build in small, tested, reviewed pieces.
 
 I'm sharing it in case it helps. It's what I actually use, and it changes as I learn. Take it, adapt it, make it yours.
 
-## Which kit?
+## It scales to your project
 
-| | Light | Full |
-|---|---|---|
-| For | Tools only you run, or free offline tools you share | Anything that touches other people's data, money or accounts; payments or licences; powerful OS permissions (accessibility, keystrokes, screen); servers, sending data or self-updating |
-| Flow | grill → spec → secure → tickets → build | grill → spec → map → secure → tickets → build → release |
+One process, for everything from a script only you run to an app that handles other people's data, money or accounts.
 
-If in doubt, start with Light. It tells you when a project should move to Full.
+- **A small tool** gets a short map and a short threat model. You'll probably never need the release step.
+- **Anything you hand to other people** gets `kit-release` before each version: a security check, a plain-English trust page, a parts list (SBOM) and signing checks.
+- **Anything with an AI model in it** gets **PHANTOM-B**, Adam Shostack's eight AI-specific threats, on top of the usual threat model.
+- **Small jobs** (styling, copy, a small bug) skip the process: just ask.
 
-## The flow (Full)
+## The flow
 
 1. **Grill** `/grill-with-docs`: Claude interviews you until the idea is pinned down.
 2. **Spec** `/to-spec`: the written contract for what you're building.
 3. **Setup** `kit-setup`: once per project; working rules and the safety layer.
-4. **Map** `/map-it`: the parts, what each may touch, where data lives, the main flow, the build order.
-5. **Secure** `/secure-me`: a plain-English threat model. What could go wrong, how likely, what the fix costs, and the test that proves each fix. Then a fresh reviewer reads it cold.
+4. **Map** `/map-it`: the parts, what each may touch, where data lives, the main flow, the build order. AI parts are marked in their own colour.
+5. **Secure** `/secure-me`: a plain-English threat model. What could go wrong, how likely, what the fix costs, and the test that proves each fix. STRIDE, an attacker's eye and privacy for every app; PHANTOM-B for every AI part. Then a fresh reviewer reads it cold.
 6. **Tickets** `/to-tickets`: thin slices; ticket 01 is a tracer bullet. Security checks become acceptance criteria.
-7. **Build** `/implement`: per ticket: test first, build, commit, review. Risky tickets also go to the security agent.
-8. **Release** `kit-release`: security gate, parts list (SBOM), licences, a plain-English `SECURITY.md`, signing.
+7. **Build** `/implement`: per ticket: test first, build, commit, review. Risky tickets, including anything that touches an AI part, also go to the security agent.
+8. **Release** `kit-release`, when you hand it to anyone: security gate, parts list (SBOM), licences, a plain-English `SECURITY.md`, signing.
 
-After every step Claude tells you what's next.
+After every step Claude tells you what's next. The map and threat model open in your browser as diagrams (Main flow, Parts map, Security view).
 
 ## Install
 
 1. **Read it first.** Skills are instructions Claude will follow. Look through `.claude/` before you use it, as you would any code you run.
-2. Copy the **contents** of `claude-kit-light/` or `claude-kit-full/` into your project folder (the dot-folders too: `.claude`, `.npmrc`, `.vscode`).
+2. Copy the **contents** of `dbc-secure-dev-kit/` into your project folder (the dot-folders too: `.claude`, `.npmrc`, `.vscode`).
 3. Open the project in Claude Code and follow `START-HERE.md`. `GUIDE.md` explains each step.
 
 You need Claude Code. The safety layer expects npm 11.10 or newer if your project uses npm.
@@ -43,7 +45,8 @@ You need Claude Code. The safety layer expects npm 11.10 or newer if your projec
 
 ## Credits
 
-- **Matt Pocock's skills**: grilling, grill-me, grill-with-docs, domain-modeling, to-spec, to-tickets, implement, tdd, code-review and codebase-design, plus three of his setup files. Unedited copies from [github.com/mattpocock/skills](https://github.com/mattpocock/skills), used under his MIT licence, which is included in each kit at `.claude/kit/third-party/mattpocock-skills.md`. **These kits aren't made or endorsed by him.** They're pinned copies so the kit's steps fit together and can't change under you without you knowing. If his skills help you, star [mattpocock/skills](https://github.com/mattpocock/skills): he made them, and his repo has the latest versions and the rest of his skills.
+- **Matt Pocock's skills**: grilling, grill-me, grill-with-docs, domain-modeling, to-spec, to-tickets, implement, tdd, code-review and codebase-design, plus three of his setup files. Unedited copies from [github.com/mattpocock/skills](https://github.com/mattpocock/skills), used under his MIT licence, which is included in the kit at `.claude/kit/third-party/mattpocock-skills.md`. **This kit isn't made or endorsed by him.** They're pinned copies so the kit's steps fit together and can't change under you without you knowing. If his skills help you, star [mattpocock/skills](https://github.com/mattpocock/skills): he made them, and his repo has the latest versions and the rest of his skills.
+- **PHANTOM-B** is Adam Shostack's (Shostack + Associates, [White Paper #6](https://adam.shostack.org/files/papers/PHANTOM-B_Whitepaper_Shostack.pdf); [why it exists](https://shostack.org/blog/why-phantom-b/)). `secure-me` asks its eight questions in its own words; it isn't made or endorsed by him.
 - **My skills** (Chris Good): kit-setup, map-it, secure-me, kit-security and the security agent, kit-release, kit-share and dependency-check, plus the safety layer (guard hook, deny rules, seven-day package rule). MIT licence, see `LICENSE`.
 
 ## Updates and help

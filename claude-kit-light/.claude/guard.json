@@ -1,4 +1,0 @@
-{
-  "_note": "Paths no agent command may touch in this project, on top of team-guard's built-in secrets. Add only, never remove. ~ and $HOME both work; matching ignores case.",
-  "protected": []
-}
